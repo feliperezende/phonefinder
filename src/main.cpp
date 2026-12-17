@@ -14,6 +14,13 @@
 #include "theme.h"
 #include "translator.h"
 
+class DemoScanner : public Scanner {
+public:
+    using Scanner::Scanner;
+    void start() override { emit started(); }
+    void stop() override { emit stopped(); }
+};
+
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
     app.setApplicationName("phonefinder");
@@ -33,12 +40,13 @@ int main(int argc, char *argv[]) {
     app.installTranslator(&translator);
 
     Theme theme;
-    Backend backend;
-    if (qEnvironmentVariableIsSet("OMARCHY_LOOK_DEMO")) {
+    const bool demo = qEnvironmentVariableIsSet("OMARCHY_LOOK_DEMO");
+    Backend backend(demo ? new DemoScanner : nullptr);
+    if (demo) {
         // Screenshots use invented devices, never nearby names or addresses.
         backend.addDemoDevice({"demo-phone", "Galaxy phone", "02:00:00:00:00:01", -48});
         backend.addDemoDevice({"demo-watch", "Watch", "02:00:00:00:00:02", -67});
-        backend.addDemoDevice({"demo-unknown", "Unnamed device", "02:00:00:00:00:03", -84});
+        backend.addDemoDevice({"demo-unknown", "Unnamed device", "02:00:00:00:00:03", -84, true});
     }
 
     QQmlApplicationEngine engine;

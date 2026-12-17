@@ -96,7 +96,7 @@ ApplicationWindow {
                     id: filter
                     objectName: "filter"
                     Layout.fillWidth: true
-                    placeholderText: qsTr("Filter by name or address")
+                    placeholderText: qsTr("Filter by name, address or Samsung")
                     onTextChanged: backend.filter = text
                 }
             }
@@ -149,6 +149,22 @@ ApplicationWindow {
                                     text: modelData.name
                                     font.bold: true
                                     elide: Text.ElideRight
+                                }
+                                Rectangle {
+                                    objectName: "samsungBadge"
+                                    visible: modelData.samsung
+                                    Layout.preferredWidth: samsungLabel.implicitWidth + 12
+                                    Layout.preferredHeight: 22
+                                    radius: Math.min(4, theme.radius)
+                                    color: theme.colors.selection || theme.background
+                                    Label {
+                                        id: samsungLabel
+                                        anchors.centerIn: parent
+                                        text: qsTr("Likely Samsung")
+                                        color: theme.accent
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                    }
                                 }
                                 Label {
                                     text: qsTr("%1 dBm").arg(modelData.rssi)

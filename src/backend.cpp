@@ -50,7 +50,8 @@ QVariantList Backend::devices() const {
         if (!m_watchedId.isEmpty() && update.id != m_watchedId)
             continue;
         if (!m_filter.isEmpty() && !update.name.contains(m_filter, Qt::CaseInsensitive)
-            && !update.address.contains(m_filter, Qt::CaseInsensitive))
+            && !update.address.contains(m_filter, Qt::CaseInsensitive)
+            && !(update.samsung && m_filter.compare("samsung", Qt::CaseInsensitive) == 0))
             continue;
         const int strength = std::clamp(static_cast<int>(std::round((update.rssi + 100) * 100.0 / 70.0)), 0, 100);
         QVariantMap row;
@@ -59,6 +60,7 @@ QVariantList Backend::devices() const {
         row.insert("address", update.address);
         row.insert("rssi", update.rssi);
         row.insert("strength", strength);
+        row.insert("samsung", update.samsung);
         result.append(row);
         if (result.size() == 20)
             break;

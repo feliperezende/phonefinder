@@ -2,7 +2,7 @@
   "Walk slowly nearby. A longer bar means a stronger Bluetooth signal.": "Walk slowly nearby. A longer bar means a stronger Bluetooth signal.",
   "Stop scanning": "Stop scanning",
   "Start scanning": "Start scanning",
-  "Filter by name or address": "Filter by name or address",
+  "Filter by name, address or Samsung": "Filter by name, address or Samsung",
   "Starting Bluetooth scan…": "Starting Bluetooth scan…",
   "Stopping scan…": "Stopping scan…",
   "Could not start: %1": "Could not start: %1",
@@ -21,5 +21,6 @@
   "Cannot connect to the system Bluetooth service.": "Cannot connect to the system Bluetooth service.",
   "Bluetooth is off. Turn it on in Linux Settings, then try again.": "Bluetooth is off. Turn it on in Linux Settings, then try again.",
   "No Bluetooth adapter was found.": "No Bluetooth adapter was found.",
-  "Unnamed device": "Unnamed device"
+  "Unnamed device": "Unnamed device",
+  "Likely Samsung": "Likely Samsung"
 }

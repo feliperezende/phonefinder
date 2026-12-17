@@ -8,6 +8,7 @@ struct DeviceUpdate {
     QString name;
     QString address;
     int rssi = -100;
+    bool samsung = false;
 };
 
 // The backend uses this small interface so tests can supply advertisements

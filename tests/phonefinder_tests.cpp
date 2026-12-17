@@ -1,3 +1,5 @@
+#include <QDBusArgument>
+#include <QDBusMessage>
 #include <QDir>
 #include <QFile>
 #include <QJsonDocument>
@@ -14,6 +16,7 @@
 #include <QtTest>
 
 #include "backend.h"
+#include "bluezscanner.h"
 #include "theme.h"
 #include "translator.h"
 
@@ -168,8 +171,8 @@ public:
     using Scanner::Scanner;
     void start() override { emit started(); }
     void stop() override { emit stopped(); }
-    void advertise(const QString &id, const QString &name, int rssi) {
-        emit deviceUpdated(DeviceUpdate{id, name, "AA:BB:CC:DD:EE:FF", rssi});
+    void advertise(const QString &id, const QString &name, int rssi, bool samsung = false) {
+        emit deviceUpdated(DeviceUpdate{id, name, "AA:BB:CC:DD:EE:FF", rssi, samsung});
     }
 };
 
@@ -191,17 +194,35 @@ private slots:
         QVERIFY(!backend.scanning());
     }
 
+    void samsungManufacturerDataIsDetected() {
+        QMap<quint16, QByteArray> data;
+        data.insert(0x004c, QByteArray::fromHex("01"));
+        QVERIFY(!BluezScanner::hasSamsungManufacturerData(QVariant::fromValue(data)));
+        data.insert(0x0075, QByteArray::fromHex("42"));
+        QVERIFY(BluezScanner::hasSamsungManufacturerData(QVariant::fromValue(data)));
+
+        QDBusMessage message = QDBusMessage::createMethodCall("org.example", "/", "org.example", "Test");
+        message << QVariant::fromValue(data);
+        QCOMPARE(message.arguments().size(), 1);
+        QVERIFY(BluezScanner::hasSamsungManufacturerData(message.arguments().constFirst()));
+    }
+
     void devicesSortFilterPinAndExpire() {
         auto *scanner = new FakeScanner;
         Backend backend(scanner);
         backend.startStop();
         scanner->advertise("far", "Galaxy phone", -85);
-        scanner->advertise("near", "Unnamed device", -45);
+        scanner->advertise("near", "Unnamed device", -45, true);
         auto rows = backend.devices();
         QCOMPARE(rows.size(), 2);
         QCOMPARE(rows.first().toMap().value("id").toString(), QString("near"));
+        QCOMPARE(rows.first().toMap().value("samsung").toBool(), true);
+        QCOMPARE(rows.last().toMap().value("samsung").toBool(), false);
         QCOMPARE(rows.last().toMap().value("strength").toInt(), 21);
 
+        backend.setFilter("samsung");
+        QCOMPARE(backend.devices().size(), 1);
+        QCOMPARE(backend.devices().first().toMap().value("id").toString(), QString("near"));
         backend.setFilter("galaxy");
         QCOMPARE(backend.devices().size(), 1);
         backend.toggleWatched("far");
@@ -279,7 +300,7 @@ private slots:
         QCOMPARE(lines(hypr.filePath("calls")), 2);
         hyprland->write("oaded>>\n");
         QTRY_COMPARE(theme.radius(), 10);
-        QCOMPARE(lines(hypr.filePath("calls")), 3);
+        QTRY_COMPARE(lines(hypr.filePath("calls")), 3);
     }
 
     void themeReachesHyprlandOnceItListens() {
@@ -443,8 +464,10 @@ private slots:
         QTest::keyClick(window, Qt::Key_Space);
         QVERIFY(backend.scanning());
         QCOMPARE(status->property("text").toString(), QString("Scanning nearby devices…"));
-        scanner->advertise("near", "Galaxy phone", -45);
+        scanner->advertise("near", "Unnamed device", -45, true);
         QCOMPARE(backend.devices().size(), 1);
+        QTRY_VERIFY(item(window->contentItem(), "samsungBadge"));
+        QCOMPARE(item(window->contentItem(), "samsungBadge")->property("visible").toBool(), true);
         QTest::keyClick(window, Qt::Key_Space);
         QVERIFY(!backend.scanning());
         QCOMPARE(status->property("text").toString(), QString("Ready to scan"));

@@ -133,6 +133,11 @@ void BluezScanner::startDiscovery() {
     });
 }
 
+bool BluezScanner::hasSamsungManufacturerData(const QVariant &value) {
+    constexpr quint16 samsungCompanyId = 0x0075;
+    return qdbus_cast<QMap<quint16, QByteArray>>(value).contains(samsungCompanyId);
+}
+
 void BluezScanner::readDevice(const QDBusObjectPath &path, const QVariantMap &properties) {
     DeviceUpdate device = m_devices.value(path.path());
     device.id = path.path();
@@ -141,6 +146,9 @@ void BluezScanner::readDevice(const QDBusObjectPath &path, const QVariantMap &pr
     if (device.name.isEmpty())
         device.name = tr("Unnamed device");
     device.rssi = properties.value("RSSI", device.rssi).toInt();
+    const QVariant manufacturerData = properties.value("ManufacturerData");
+    if (manufacturerData.isValid())
+        device.samsung = hasSamsungManufacturerData(manufacturerData);
     m_devices.insert(device.id, device);
     emit deviceUpdated(device);
 }
