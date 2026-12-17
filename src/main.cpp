@@ -45,7 +45,7 @@ int main(int argc, char *argv[]) {
     if (demo) {
         // Screenshots use invented devices, never nearby names or addresses.
         backend.addDemoDevice({"demo-phone", "Galaxy phone", "02:00:00:00:00:01", -48});
-        backend.addDemoDevice({"demo-watch", "Watch", "02:00:00:00:00:02", -67});
+        backend.addDemoDevice({"demo-watch", "Watch", "02:00:00:00:00:02", -67, false, true});
         backend.addDemoDevice({"demo-unknown", "Unnamed device", "02:00:00:00:00:03", -84, true});
     }
 

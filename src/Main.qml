@@ -96,7 +96,7 @@ ApplicationWindow {
                     id: filter
                     objectName: "filter"
                     Layout.fillWidth: true
-                    placeholderText: qsTr("Filter by name, address or Samsung")
+                    placeholderText: qsTr("Filter by name, address or manufacturer")
                     onTextChanged: backend.filter = text
                 }
             }
@@ -110,6 +110,13 @@ ApplicationWindow {
                     text: qsTr("Likely Samsung only")
                     checked: backend.samsungOnly
                     onToggled: backend.samsungOnly = checked
+                }
+                CheckBox {
+                    objectName: "appleOnlyFilter"
+                    Layout.alignment: Qt.AlignTop
+                    text: qsTr("Likely Apple only")
+                    checked: backend.appleOnly
+                    onToggled: backend.appleOnly = checked
                 }
                 Label {
                     objectName: "status"
@@ -162,7 +169,7 @@ ApplicationWindow {
                                     elide: Text.ElideRight
                                 }
                                 Rectangle {
-                                    objectName: "samsungBadge"
+                                    objectName: modelData.id + "-samsungBadge"
                                     visible: modelData.samsung
                                     Layout.preferredWidth: samsungLabel.implicitWidth + 12
                                     Layout.preferredHeight: 22
@@ -172,6 +179,22 @@ ApplicationWindow {
                                         id: samsungLabel
                                         anchors.centerIn: parent
                                         text: qsTr("Likely Samsung")
+                                        color: theme.accent
+                                        font.pixelSize: 11
+                                        font.bold: true
+                                    }
+                                }
+                                Rectangle {
+                                    objectName: modelData.id + "-appleBadge"
+                                    visible: modelData.apple
+                                    Layout.preferredWidth: appleLabel.implicitWidth + 12
+                                    Layout.preferredHeight: 22
+                                    radius: Math.min(4, theme.radius)
+                                    color: theme.colors.selection || theme.background
+                                    Label {
+                                        id: appleLabel
+                                        anchors.centerIn: parent
+                                        text: qsTr("Likely Apple")
                                         color: theme.accent
                                         font.pixelSize: 11
                                         font.bold: true

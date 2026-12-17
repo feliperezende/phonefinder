@@ -2,7 +2,7 @@
   "Walk slowly nearby. A longer bar means a stronger Bluetooth signal.": "Walk slowly nearby. A longer bar means a stronger Bluetooth signal.",
   "Stop scanning": "Stop scanning",
   "Start scanning": "Start scanning",
-  "Filter by name, address or Samsung": "Filter by name, address or Samsung",
+  "Filter by name, address or manufacturer": "Filter by name, address or manufacturer",
   "Starting Bluetooth scan…": "Starting Bluetooth scan…",
   "Stopping scan…": "Stopping scan…",
   "Could not start: %1": "Could not start: %1",
@@ -23,5 +23,7 @@
   "Unnamed device": "Unnamed device",
   "Likely Samsung": "Likely Samsung",
   "Likely Samsung only": "Likely Samsung only",
+  "Likely Apple": "Likely Apple",
+  "Likely Apple only": "Likely Apple only",
   "Clear filters and pinned device": "Clear filters and pinned device"
 }

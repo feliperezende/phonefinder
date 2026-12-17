@@ -49,11 +49,13 @@ QVariantList Backend::devices() const {
         const auto &update = device->update;
         if (!m_watchedId.isEmpty() && update.id != m_watchedId)
             continue;
-        if (m_samsungOnly && !update.samsung)
+        if ((m_samsungOnly || m_appleOnly)
+            && !((m_samsungOnly && update.samsung) || (m_appleOnly && update.apple)))
             continue;
         if (!m_filter.isEmpty() && !update.name.contains(m_filter, Qt::CaseInsensitive)
             && !update.address.contains(m_filter, Qt::CaseInsensitive)
-            && !(update.samsung && m_filter.compare("samsung", Qt::CaseInsensitive) == 0))
+            && !(update.samsung && m_filter.compare("samsung", Qt::CaseInsensitive) == 0)
+            && !(update.apple && m_filter.compare("apple", Qt::CaseInsensitive) == 0))
             continue;
         const int strength = std::clamp(static_cast<int>(std::round((update.rssi + 100) * 100.0 / 70.0)), 0, 100);
         QVariantMap row;
@@ -63,6 +65,7 @@ QVariantList Backend::devices() const {
         row.insert("rssi", update.rssi);
         row.insert("strength", strength);
         row.insert("samsung", update.samsung);
+        row.insert("apple", update.apple);
         result.append(row);
         if (result.size() == 20)
             break;
@@ -84,6 +87,14 @@ void Backend::setSamsungOnly(bool enabled) {
         return;
     m_samsungOnly = enabled;
     emit samsungOnlyChanged();
+    emit devicesChanged();
+}
+
+void Backend::setAppleOnly(bool enabled) {
+    if (m_appleOnly == enabled)
+        return;
+    m_appleOnly = enabled;
+    emit appleOnlyChanged();
     emit devicesChanged();
 }
 
@@ -116,6 +127,8 @@ void Backend::clearSelection() {
         setFilter(QString());
     if (m_samsungOnly)
         setSamsungOnly(false);
+    if (m_appleOnly)
+        setAppleOnly(false);
     emit devicesChanged();
 }
 

@@ -21,6 +21,7 @@ public:
     void stop() override;
 
     static bool hasSamsungManufacturerData(const QVariant &value);
+    static bool hasAppleManufacturerData(const QVariant &value);
 
 private slots:
     void interfacesAdded(const QDBusObjectPath &path, const QMap<QString, QVariantMap> &interfaces);

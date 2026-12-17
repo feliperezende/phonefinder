@@ -171,8 +171,8 @@ public:
     using Scanner::Scanner;
     void start() override { emit started(); }
     void stop() override { emit stopped(); }
-    void advertise(const QString &id, const QString &name, int rssi, bool samsung = false) {
-        emit deviceUpdated(DeviceUpdate{id, name, "AA:BB:CC:DD:EE:FF", rssi, samsung});
+    void advertise(const QString &id, const QString &name, int rssi, bool samsung = false, bool apple = false) {
+        emit deviceUpdated(DeviceUpdate{id, name, "AA:BB:CC:DD:EE:FF", rssi, samsung, apple});
     }
 };
 
@@ -198,8 +198,10 @@ private slots:
         QMap<quint16, QByteArray> data;
         data.insert(0x004c, QByteArray::fromHex("01"));
         QVERIFY(!BluezScanner::hasSamsungManufacturerData(QVariant::fromValue(data)));
+        QVERIFY(BluezScanner::hasAppleManufacturerData(QVariant::fromValue(data)));
         data.insert(0x0075, QByteArray::fromHex("42"));
         QVERIFY(BluezScanner::hasSamsungManufacturerData(QVariant::fromValue(data)));
+        QVERIFY(BluezScanner::hasAppleManufacturerData(QVariant::fromValue(data)));
 
         QDBusMessage message = QDBusMessage::createMethodCall("org.example", "/", "org.example", "Test");
         message << QVariant::fromValue(data);
@@ -245,6 +247,28 @@ private slots:
         const qint64 now = QDateTime::currentMSecsSinceEpoch();
         backend.removeStaleForTest(now + 9000);
         QCOMPARE(backend.devices().size(), 0);
+    }
+
+    void manufacturerFiltersCombine() {
+        auto *scanner = new FakeScanner;
+        Backend backend(scanner);
+        scanner->advertise("samsung", "Unnamed device", -45, true);
+        scanner->advertise("apple", "Watch", -55, false, true);
+        scanner->advertise("other", "Speaker", -65);
+
+        backend.setAppleOnly(true);
+        QCOMPARE(backend.devices().size(), 1);
+        QCOMPARE(backend.devices().first().toMap().value("id").toString(), QString("apple"));
+        backend.setSamsungOnly(true);
+        QCOMPARE(backend.devices().size(), 2);
+        backend.clearSelection();
+        QVERIFY(!backend.appleOnly());
+        QVERIFY(!backend.samsungOnly());
+        QCOMPARE(backend.devices().size(), 3);
+
+        backend.setFilter("apple");
+        QCOMPARE(backend.devices().size(), 1);
+        QCOMPARE(backend.devices().first().toMap().value("id").toString(), QString("apple"));
     }
 
     void scannerFailureIsVisible() {
@@ -475,10 +499,12 @@ private slots:
         QVERIFY(backend.scanning());
         QCOMPARE(status->property("text").toString(), QString("Scanning nearby devices…"));
         scanner->advertise("near", "Unnamed device", -45, true);
-        scanner->advertise("far", "Watch", -70);
+        scanner->advertise("far", "Watch", -70, false, true);
         QCOMPARE(backend.devices().size(), 2);
-        QTRY_VERIFY(item(window->contentItem(), "samsungBadge"));
-        QCOMPARE(item(window->contentItem(), "samsungBadge")->property("visible").toBool(), true);
+        QTRY_VERIFY(item(window->contentItem(), "near-samsungBadge"));
+        QCOMPARE(item(window->contentItem(), "near-samsungBadge")->property("visible").toBool(), true);
+        QTRY_VERIFY(item(window->contentItem(), "far-appleBadge"));
+        QCOMPARE(item(window->contentItem(), "far-appleBadge")->property("visible").toBool(), true);
 
         auto *samsungOnly = item(window->contentItem(), "samsungOnlyFilter");
         QVERIFY(samsungOnly);
@@ -488,6 +514,16 @@ private slots:
         QCOMPARE(backend.devices().size(), 1);
         QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, checkboxCenter);
         QVERIFY(!backend.samsungOnly());
+        QCOMPARE(backend.devices().size(), 2);
+
+        auto *appleOnly = item(window->contentItem(), "appleOnlyFilter");
+        QVERIFY(appleOnly);
+        const QPoint appleCheckboxCenter = appleOnly->mapToScene(QPointF(appleOnly->width() / 2, appleOnly->height() / 2)).toPoint();
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, appleCheckboxCenter);
+        QVERIFY(backend.appleOnly());
+        QCOMPARE(backend.devices().size(), 1);
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, appleCheckboxCenter);
+        QVERIFY(!backend.appleOnly());
         QCOMPARE(backend.devices().size(), 2);
 
         QTest::keyClick(window, Qt::Key_Space);

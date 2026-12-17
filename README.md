@@ -8,7 +8,7 @@ A native Linux Bluetooth Low Energy scanner. It lists nearby broadcasts, sorts t
 
 Open **Phone Finder** in the app launcher and select **Start scanning**. Walk slowly nearby and watch the bars. Select a device to pin it, or filter by its name or Bluetooth address.
 
-Devices broadcasting Samsung's Bluetooth company ID (`0x0075`) get a **Likely Samsung** badge, even when they have no name. Turn on **Likely Samsung only** to hide every other manufacturer. The same ID can belong to a Samsung phone, watch, earbuds, or another Samsung product, so the badge narrows the manufacturer rather than proving the device is your phone.
+Devices broadcasting Samsung's company ID (`0x0075`) or Apple's company ID (`0x004C`) get a **Likely Samsung** or **Likely Apple** badge, even when they have no name. Use the manufacturer checkboxes to hide other devices; enabling both shows both manufacturers. A badge identifies the manufacturer, not the device type, so phones, watches, earbuds, computers, and other products can match.
 
 - **About −40 dBm:** beside the device.
 - **About −60 dBm:** same room.

@@ -13,6 +13,7 @@ class Backend : public QObject {
     Q_PROPERTY(QVariantList devices READ devices NOTIFY devicesChanged)
     Q_PROPERTY(QString filter READ filter WRITE setFilter NOTIFY filterChanged)
     Q_PROPERTY(bool samsungOnly READ samsungOnly WRITE setSamsungOnly NOTIFY samsungOnlyChanged)
+    Q_PROPERTY(bool appleOnly READ appleOnly WRITE setAppleOnly NOTIFY appleOnlyChanged)
     Q_PROPERTY(QString watchedId READ watchedId NOTIFY watchedIdChanged)
     Q_PROPERTY(QString state READ state NOTIFY stateChanged)
     Q_PROPERTY(QString error READ error NOTIFY errorChanged)
@@ -27,6 +28,8 @@ public:
     void setFilter(const QString &filter);
     bool samsungOnly() const { return m_samsungOnly; }
     void setSamsungOnly(bool enabled);
+    bool appleOnly() const { return m_appleOnly; }
+    void setAppleOnly(bool enabled);
     QString watchedId() const { return m_watchedId; }
     QString state() const { return m_state; }
     QString error() const { return m_error; }
@@ -44,6 +47,7 @@ signals:
     void devicesChanged();
     void filterChanged();
     void samsungOnlyChanged();
+    void appleOnlyChanged();
     void watchedIdChanged();
     void stateChanged();
     void errorChanged();
@@ -67,5 +71,6 @@ private:
     QString m_error;
     QTimer m_staleTimer;
     bool m_samsungOnly = false;
+    bool m_appleOnly = false;
     bool m_windowActive = true;
 };

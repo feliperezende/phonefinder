@@ -2,7 +2,7 @@
   "Walk slowly nearby. A longer bar means a stronger Bluetooth signal.": "Gå langsomt rundt i nærheden. En længere bjælke betyder et stærkere Bluetooth-signal.",
   "Stop scanning": "Stop søgning",
   "Start scanning": "Start søgning",
-  "Filter by name, address or Samsung": "Filtrer efter navn, adresse eller Samsung",
+  "Filter by name, address or manufacturer": "Filtrer efter navn, adresse eller producent",
   "Starting Bluetooth scan…": "Starter Bluetooth-søgning…",
   "Stopping scan…": "Stopper søgning…",
   "Could not start: %1": "Kunne ikke starte: %1",
@@ -23,5 +23,7 @@
   "Unnamed device": "Enhed uden navn",
   "Likely Samsung": "Sandsynligvis Samsung",
   "Likely Samsung only": "Kun sandsynligvis Samsung",
+  "Likely Apple": "Sandsynligvis Apple",
+  "Likely Apple only": "Kun sandsynligvis Apple",
   "Clear filters and pinned device": "Ryd filtre og fastgjort enhed"
 }

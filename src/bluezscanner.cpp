@@ -138,6 +138,11 @@ bool BluezScanner::hasSamsungManufacturerData(const QVariant &value) {
     return qdbus_cast<QMap<quint16, QByteArray>>(value).contains(samsungCompanyId);
 }
 
+bool BluezScanner::hasAppleManufacturerData(const QVariant &value) {
+    constexpr quint16 appleCompanyId = 0x004c;
+    return qdbus_cast<QMap<quint16, QByteArray>>(value).contains(appleCompanyId);
+}
+
 void BluezScanner::readDevice(const QDBusObjectPath &path, const QVariantMap &properties) {
     DeviceUpdate device = m_devices.value(path.path());
     device.id = path.path();
@@ -147,8 +152,10 @@ void BluezScanner::readDevice(const QDBusObjectPath &path, const QVariantMap &pr
         device.name = tr("Unnamed device");
     device.rssi = properties.value("RSSI", device.rssi).toInt();
     const QVariant manufacturerData = properties.value("ManufacturerData");
-    if (manufacturerData.isValid())
+    if (manufacturerData.isValid()) {
         device.samsung = hasSamsungManufacturerData(manufacturerData);
+        device.apple = hasAppleManufacturerData(manufacturerData);
+    }
     m_devices.insert(device.id, device);
     emit deviceUpdated(device);
 }
