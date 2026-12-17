@@ -101,12 +101,23 @@ ApplicationWindow {
                 }
             }
 
-            Label {
-                objectName: "status"
+            RowLayout {
                 Layout.fillWidth: true
-                text: win.statusText()
-                color: backend.state === "error" ? (theme.colors.red || theme.accent) : theme.accent
-                wrapMode: Text.Wrap
+                spacing: 16
+                CheckBox {
+                    objectName: "samsungOnlyFilter"
+                    Layout.alignment: Qt.AlignTop
+                    text: qsTr("Likely Samsung only")
+                    checked: backend.samsungOnly
+                    onToggled: backend.samsungOnly = checked
+                }
+                Label {
+                    objectName: "status"
+                    Layout.fillWidth: true
+                    text: win.statusText()
+                    color: backend.state === "error" ? (theme.colors.red || theme.accent) : theme.accent
+                    wrapMode: Text.Wrap
+                }
             }
 
             Rectangle {
@@ -244,7 +255,7 @@ ApplicationWindow {
                 model: [
                     { keys: "Space", action: qsTr("Start or stop scanning") },
                     { keys: "Ctrl+F", action: qsTr("Filter devices") },
-                    { keys: "Esc", action: qsTr("Clear the filter and pinned device") },
+                    { keys: "Esc", action: qsTr("Clear filters and pinned device") },
                     { keys: "F1", action: qsTr("Show or hide the shortcuts") },
                     { keys: "Ctrl+Q", action: qsTr("Quit") }
                 ]

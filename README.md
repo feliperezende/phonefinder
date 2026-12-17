@@ -6,9 +6,9 @@ A native Linux Bluetooth Low Energy scanner. It lists nearby broadcasts, sorts t
 
 ## Use
 
-Open **Phone Finder** in the app launcher and select **Start scanning**. Walk slowly nearby and watch the bars. Select a device to pin it, or filter by its name or Bluetooth address. Devices broadcasting Samsung's manufacturer ID (`0x0075`) get a **Likely Samsung** badge and match the filter word `samsung`, even when their name is hidden. This identifies the manufacturer, not the device type: it can also be a Samsung watch, earbuds or another product.
+Open **Phone Finder** in the app launcher and select **Start scanning**. Walk slowly nearby and watch the bars. Select a device to pin it, or filter by its name or Bluetooth address.
 
-Devices broadcasting Samsung's Bluetooth company ID (`0x0075`) get a **Likely Samsung** badge, even when they have no name. The same ID can belong to a Samsung phone, watch, earbuds, or another Samsung product, so the badge narrows the manufacturer rather than proving the device is your phone.
+Devices broadcasting Samsung's Bluetooth company ID (`0x0075`) get a **Likely Samsung** badge, even when they have no name. Turn on **Likely Samsung only** to hide every other manufacturer. The same ID can belong to a Samsung phone, watch, earbuds, or another Samsung product, so the badge narrows the manufacturer rather than proving the device is your phone.
 
 - **About −40 dBm:** beside the device.
 - **About −60 dBm:** same room.
@@ -21,7 +21,7 @@ RSSI is an estimate, not an exact distance. Walls, interference and the device's
 |---|---|
 | Space | Start or stop scanning |
 | Ctrl+F | Focus the filter |
-| Escape | Clear the filter and pinned device |
+| Escape | Clear filters and pinned device |
 | F1 or Ctrl+? | Show shortcuts |
 | Ctrl+Q | Quit |
 

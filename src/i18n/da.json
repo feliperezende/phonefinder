@@ -15,12 +15,13 @@
   "Only nearby Bluetooth Low Energy broadcasts are shown. No pairing, no tracking history.": "Kun Bluetooth Low Energy-udsendelser i nærheden vises. Ingen parring og ingen sporingshistorik.",
   "Start or stop scanning": "Start eller stop søgning",
   "Filter devices": "Filtrer enheder",
-  "Clear the filter and pinned device": "Ryd filter og fastgjort enhed",
   "Show or hide the shortcuts": "Vis eller skjul genvejene",
   "Quit": "Afslut",
   "Cannot connect to the system Bluetooth service.": "Kan ikke oprette forbindelse til systemets Bluetooth-tjeneste.",
   "Bluetooth is off. Turn it on in Linux Settings, then try again.": "Bluetooth er slukket. Slå det til i Linux-indstillingerne, og prøv igen.",
   "No Bluetooth adapter was found.": "Ingen Bluetooth-adapter blev fundet.",
   "Unnamed device": "Enhed uden navn",
-  "Likely Samsung": "Sandsynligvis Samsung"
+  "Likely Samsung": "Sandsynligvis Samsung",
+  "Likely Samsung only": "Kun sandsynligvis Samsung",
+  "Clear filters and pinned device": "Ryd filtre og fastgjort enhed"
 }

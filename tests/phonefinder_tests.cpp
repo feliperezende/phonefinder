@@ -220,6 +220,12 @@ private slots:
         QCOMPARE(rows.last().toMap().value("samsung").toBool(), false);
         QCOMPARE(rows.last().toMap().value("strength").toInt(), 21);
 
+        backend.setSamsungOnly(true);
+        QCOMPARE(backend.devices().size(), 1);
+        QCOMPARE(backend.devices().first().toMap().value("id").toString(), QString("near"));
+        backend.setSamsungOnly(false);
+        QCOMPARE(backend.devices().size(), 2);
+
         backend.setFilter("samsung");
         QCOMPARE(backend.devices().size(), 1);
         QCOMPARE(backend.devices().first().toMap().value("id").toString(), QString("near"));
@@ -230,6 +236,10 @@ private slots:
         backend.setFilter(QString());
         QCOMPARE(backend.devices().size(), 1);
         backend.toggleWatched("far");
+        QCOMPARE(backend.devices().size(), 2);
+        backend.setSamsungOnly(true);
+        backend.clearSelection();
+        QVERIFY(!backend.samsungOnly());
         QCOMPARE(backend.devices().size(), 2);
 
         const qint64 now = QDateTime::currentMSecsSinceEpoch();
@@ -465,9 +475,21 @@ private slots:
         QVERIFY(backend.scanning());
         QCOMPARE(status->property("text").toString(), QString("Scanning nearby devices…"));
         scanner->advertise("near", "Unnamed device", -45, true);
-        QCOMPARE(backend.devices().size(), 1);
+        scanner->advertise("far", "Watch", -70);
+        QCOMPARE(backend.devices().size(), 2);
         QTRY_VERIFY(item(window->contentItem(), "samsungBadge"));
         QCOMPARE(item(window->contentItem(), "samsungBadge")->property("visible").toBool(), true);
+
+        auto *samsungOnly = item(window->contentItem(), "samsungOnlyFilter");
+        QVERIFY(samsungOnly);
+        const QPoint checkboxCenter = samsungOnly->mapToScene(QPointF(samsungOnly->width() / 2, samsungOnly->height() / 2)).toPoint();
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, checkboxCenter);
+        QVERIFY(backend.samsungOnly());
+        QCOMPARE(backend.devices().size(), 1);
+        QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier, checkboxCenter);
+        QVERIFY(!backend.samsungOnly());
+        QCOMPARE(backend.devices().size(), 2);
+
         QTest::keyClick(window, Qt::Key_Space);
         QVERIFY(!backend.scanning());
         QCOMPARE(status->property("text").toString(), QString("Ready to scan"));

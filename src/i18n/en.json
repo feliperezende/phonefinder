@@ -15,12 +15,13 @@
   "Only nearby Bluetooth Low Energy broadcasts are shown. No pairing, no tracking history.": "Only nearby Bluetooth Low Energy broadcasts are shown. No pairing, no tracking history.",
   "Start or stop scanning": "Start or stop scanning",
   "Filter devices": "Filter devices",
-  "Clear the filter and pinned device": "Clear the filter and pinned device",
   "Show or hide the shortcuts": "Show or hide the shortcuts",
   "Quit": "Quit",
   "Cannot connect to the system Bluetooth service.": "Cannot connect to the system Bluetooth service.",
   "Bluetooth is off. Turn it on in Linux Settings, then try again.": "Bluetooth is off. Turn it on in Linux Settings, then try again.",
   "No Bluetooth adapter was found.": "No Bluetooth adapter was found.",
   "Unnamed device": "Unnamed device",
-  "Likely Samsung": "Likely Samsung"
+  "Likely Samsung": "Likely Samsung",
+  "Likely Samsung only": "Likely Samsung only",
+  "Clear filters and pinned device": "Clear filters and pinned device"
 }

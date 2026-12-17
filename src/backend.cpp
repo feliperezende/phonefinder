@@ -49,6 +49,8 @@ QVariantList Backend::devices() const {
         const auto &update = device->update;
         if (!m_watchedId.isEmpty() && update.id != m_watchedId)
             continue;
+        if (m_samsungOnly && !update.samsung)
+            continue;
         if (!m_filter.isEmpty() && !update.name.contains(m_filter, Qt::CaseInsensitive)
             && !update.address.contains(m_filter, Qt::CaseInsensitive)
             && !(update.samsung && m_filter.compare("samsung", Qt::CaseInsensitive) == 0))
@@ -74,6 +76,14 @@ void Backend::setFilter(const QString &filter) {
         return;
     m_filter = clean;
     emit filterChanged();
+    emit devicesChanged();
+}
+
+void Backend::setSamsungOnly(bool enabled) {
+    if (m_samsungOnly == enabled)
+        return;
+    m_samsungOnly = enabled;
+    emit samsungOnlyChanged();
     emit devicesChanged();
 }
 
@@ -104,6 +114,8 @@ void Backend::clearSelection() {
     }
     if (!m_filter.isEmpty())
         setFilter(QString());
+    if (m_samsungOnly)
+        setSamsungOnly(false);
     emit devicesChanged();
 }
 
