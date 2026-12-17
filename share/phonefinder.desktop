@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Phone Finder
+Comment=Find nearby devices by Bluetooth signal strength
+Comment[da]=Find enheder i nærheden via Bluetooth-signalstyrke
+Exec=phonefinder
+Icon=phonefinder
+Terminal=false
+Categories=Utility;
+StartupWMClass=phonefinder
